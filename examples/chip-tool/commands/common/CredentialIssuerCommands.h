@@ -23,6 +23,8 @@
 #include <lib/core/CASEAuthTag.h>
 #include <lib/core/CHIPCore.h>
 #include <lib/core/CHIPPersistentStorageDelegate.h>
+#include <lib/support/Span.h>
+#include <lib/support/TestGroupData.h>
 #include <vector>
 
 namespace chip {
@@ -97,6 +99,15 @@ public:
     virtual CHIP_ERROR GenerateControllerNOCChain(chip::NodeId nodeId, chip::FabricId fabricId, const chip::CATValues & cats,
                                                   chip::Crypto::P256Keypair & keypair, chip::MutableByteSpan & rcac,
                                                   chip::MutableByteSpan & icac, chip::MutableByteSpan & noc) = 0;
+
+    /**
+     * @brief
+     *   Returns the IPK epoch key of the fabric the Credentials Issuer issues NOCs for. The commissioner installs
+     *   this key for its own fabric, so it must match the IPK that commissioned nodes receive.
+     *
+     *   Called after GenerateControllerNOCChain. The returned span must stay valid for the lifetime of the issuer.
+     */
+    virtual chip::ByteSpan GetIpkEpochKey() { return chip::GroupTesting::DefaultIpkValue::GetDefaultIpk(); }
 
     // All options must start false
     enum CredentialIssuerOptions : uint8_t

@@ -18,6 +18,7 @@
 
 #include "commands/common/Commands.h"
 #include "commands/example/ExampleCredentialIssuerCommands.h"
+#include "commands/external_noc_issuer/ExternalNocIssuerCommands.h"
 
 #include "commands/clusters/SubscriptionsCommands.h"
 #include "commands/dcl/Commands.h"
@@ -38,7 +39,11 @@
 // ================================================================================
 int main(int argc, char * argv[])
 {
-    ExampleCredentialIssuerCommands credIssuerCommands;
+    ExampleCredentialIssuerCommands exampleIssuerCommands;
+    ExternalNocIssuerCommands externalNocIssuerCommands;
+    CredentialIssuerCommands & credIssuerCommands = ExternalNocIssuerCommands::IsConfigured()
+        ? static_cast<CredentialIssuerCommands &>(externalNocIssuerCommands)
+        : exampleIssuerCommands;
     Commands commands;
     registerCommandsDCL(commands);
     registerCommandsDelay(commands, &credIssuerCommands);
