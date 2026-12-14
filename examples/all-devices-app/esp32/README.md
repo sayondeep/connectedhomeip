@@ -93,6 +93,16 @@ put it into ROM download mode by hand first:
 > The other M5Stack boards keep their button-driven menus. See
 > [main/display/README.md](main/display/README.md) for the display architecture.
 
+### ESP32-S3-DevKitC
+
+The ESP32-S3-DevKitC-1 with an 8 MB flash module has no build target. Build it
+with the board's defaults overlay, which selects a headless board and an 8 MB
+partition table with two OTA slots:
+
+```
+idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig_esp32s3_devkitc.defaults" set-target esp32s3 build
+```
+
 ## Building the Example
 
 Please
